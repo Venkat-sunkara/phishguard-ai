@@ -1,0 +1,729 @@
+{
+  "trained_at": "2026-12-29T04:41:38.311249+00:00",
+  "version": "1.0.0",
+  "split_strategy": "Stratified 80/20 hold-out + 5-fold Stratified CV (fit inside Pipeline, zero leakage)",
+  "dataset_note": "Curated synthetic-realistic benchmark datasets included offline for immediate reproducibility. Replace CSVs in backend/datasets/ with external UCI/Kaggle/PhishTank datasets and re-run train_models.py anytime.",
+  "tasks": {
+    "url": {
+      "task_type": "url",
+      "dataset_rows": 2800,
+      "feature_count": 26,
+      "selected_model": "Gradient Boosting",
+      "artifact_path": "url_best_model.joblib",
+      "models": [
+        {
+          "algorithm_name": "Random Forest",
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "roc_auc": 1.0,
+          "cv_f1_mean": 0.9996,
+          "cv_f1_std": 0.0009,
+          "confusion_matrix": [
+            [
+              280,
+              0
+            ],
+            [
+              0,
+              280
+            ]
+          ],
+          "train_samples": 2240,
+          "test_samples": 560,
+          "top_features": [
+            {
+              "feature": "query_param_count",
+              "importance": 0.167
+            },
+            {
+              "feature": "query_length",
+              "importance": 0.1581
+            },
+            {
+              "feature": "path_length",
+              "importance": 0.0774
+            },
+            {
+              "feature": "has_suspicious_tld",
+              "importance": 0.0707
+            },
+            {
+              "feature": "subdomain_count",
+              "importance": 0.0681
+            },
+            {
+              "feature": "host_entropy",
+              "importance": 0.0541
+            },
+            {
+              "feature": "host_length",
+              "importance": 0.0523
+            },
+            {
+              "feature": "digit_ratio",
+              "importance": 0.0517
+            },
+            {
+              "feature": "brand_in_subdomain_or_path",
+              "importance": 0.0488
+            },
+            {
+              "feature": "hyphen_count",
+              "importance": 0.0449
+            },
+            {
+              "feature": "url_length",
+              "importance": 0.0366
+            },
+            {
+              "feature": "digit_count",
+              "importance": 0.0316
+            }
+          ]
+        },
+        {
+          "algorithm_name": "Decision Tree",
+          "accuracy": 0.9982,
+          "precision": 1.0,
+          "recall": 0.9964,
+          "f1_score": 0.9982,
+          "roc_auc": 0.9982,
+          "cv_f1_mean": 0.992,
+          "cv_f1_std": 0.0011,
+          "confusion_matrix": [
+            [
+              280,
+              0
+            ],
+            [
+              1,
+              279
+            ]
+          ],
+          "train_samples": 2240,
+          "test_samples": 560,
+          "top_features": [
+            {
+              "feature": "query_param_count",
+              "importance": 0.5021
+            },
+            {
+              "feature": "path_length",
+              "importance": 0.1347
+            },
+            {
+              "feature": "digit_ratio",
+              "importance": 0.1283
+            },
+            {
+              "feature": "query_length",
+              "importance": 0.0394
+            },
+            {
+              "feature": "has_suspicious_tld",
+              "importance": 0.0347
+            },
+            {
+              "feature": "slash_count",
+              "importance": 0.0275
+            },
+            {
+              "feature": "is_shortened",
+              "importance": 0.0272
+            },
+            {
+              "feature": "special_char_count",
+              "importance": 0.0267
+            },
+            {
+              "feature": "subdomain_count",
+              "importance": 0.0181
+            },
+            {
+              "feature": "has_double_slash_redirect",
+              "importance": 0.0155
+            },
+            {
+              "feature": "has_punycode",
+              "importance": 0.0154
+            },
+            {
+              "feature": "digit_count",
+              "importance": 0.0084
+            }
+          ]
+        },
+        {
+          "algorithm_name": "Gradient Boosting",
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "roc_auc": 1.0,
+          "cv_f1_mean": 1.0,
+          "cv_f1_std": 0.0,
+          "confusion_matrix": [
+            [
+              280,
+              0
+            ],
+            [
+              0,
+              280
+            ]
+          ],
+          "train_samples": 2240,
+          "test_samples": 560,
+          "top_features": [
+            {
+              "feature": "query_param_count",
+              "importance": 0.5109
+            },
+            {
+              "feature": "path_length",
+              "importance": 0.1018
+            },
+            {
+              "feature": "digit_ratio",
+              "importance": 0.0629
+            },
+            {
+              "feature": "digit_count",
+              "importance": 0.0589
+            },
+            {
+              "feature": "has_suspicious_tld",
+              "importance": 0.0502
+            },
+            {
+              "feature": "is_shortened",
+              "importance": 0.0349
+            },
+            {
+              "feature": "suspicious_keyword_count",
+              "importance": 0.0332
+            },
+            {
+              "feature": "brand_in_subdomain_or_path",
+              "importance": 0.0232
+            },
+            {
+              "feature": "subdomain_count",
+              "importance": 0.0207
+            },
+            {
+              "feature": "query_length",
+              "importance": 0.0207
+            },
+            {
+              "feature": "special_char_count",
+              "importance": 0.0205
+            },
+            {
+              "feature": "hyphen_count",
+              "importance": 0.0126
+            }
+          ]
+        }
+      ]
+    },
+    "email": {
+      "task_type": "email",
+      "dataset_rows": 1500,
+      "feature_count": "TF-IDF(<=1800) + 18 behavioral signals",
+      "selected_model": "Random Forest",
+      "artifact_path": "email_best_model.joblib",
+      "models": [
+        {
+          "algorithm_name": "Random Forest",
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "roc_auc": 1.0,
+          "cv_f1_mean": 1.0,
+          "cv_f1_std": 0.0,
+          "confusion_matrix": [
+            [
+              150,
+              0
+            ],
+            [
+              0,
+              150
+            ]
+          ],
+          "train_samples": 1200,
+          "test_samples": 300,
+          "top_features": [
+            {
+              "feature": "suspicious_url_count",
+              "importance": 0.1048
+            },
+            {
+              "feature": "impersonation_hits",
+              "importance": 0.0438
+            },
+            {
+              "feature": "url_count",
+              "importance": 0.0318
+            },
+            {
+              "feature": "__url__",
+              "importance": 0.0312
+            },
+            {
+              "feature": "hello",
+              "importance": 0.0193
+            },
+            {
+              "feature": "char_length",
+              "importance": 0.0174
+            },
+            {
+              "feature": "word_count",
+              "importance": 0.0164
+            },
+            {
+              "feature": "week",
+              "importance": 0.0164
+            },
+            {
+              "feature": "question_count",
+              "importance": 0.0151
+            },
+            {
+              "feature": "exclamation_count",
+              "importance": 0.014
+            },
+            {
+              "feature": "hi",
+              "importance": 0.0133
+            },
+            {
+              "feature": "update",
+              "importance": 0.0132
+            }
+          ]
+        },
+        {
+          "algorithm_name": "Decision Tree",
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "roc_auc": 1.0,
+          "cv_f1_mean": 1.0,
+          "cv_f1_std": 0.0,
+          "confusion_matrix": [
+            [
+              150,
+              0
+            ],
+            [
+              0,
+              150
+            ]
+          ],
+          "train_samples": 1200,
+          "test_samples": 300,
+          "top_features": [
+            {
+              "feature": "suspicious_url_count",
+              "importance": 0.8462
+            },
+            {
+              "feature": "hi",
+              "importance": 0.1538
+            },
+            {
+              "feature": "00",
+              "importance": 0.0
+            },
+            {
+              "feature": "00 am",
+              "importance": 0.0
+            },
+            {
+              "feature": "10",
+              "importance": 0.0
+            },
+            {
+              "feature": "10 am",
+              "importance": 0.0
+            },
+            {
+              "feature": "11",
+              "importance": 0.0
+            },
+            {
+              "feature": "11 00",
+              "importance": 0.0
+            },
+            {
+              "feature": "12",
+              "importance": 0.0
+            },
+            {
+              "feature": "12 hours",
+              "importance": 0.0
+            },
+            {
+              "feature": "24",
+              "importance": 0.0
+            },
+            {
+              "feature": "24 hours",
+              "importance": 0.0
+            }
+          ]
+        },
+        {
+          "algorithm_name": "Gradient Boosting",
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "roc_auc": 1.0,
+          "cv_f1_mean": 1.0,
+          "cv_f1_std": 0.0,
+          "confusion_matrix": [
+            [
+              150,
+              0
+            ],
+            [
+              0,
+              150
+            ]
+          ],
+          "train_samples": 1200,
+          "test_samples": 300,
+          "top_features": [
+            {
+              "feature": "suspicious_url_count",
+              "importance": 0.8462
+            },
+            {
+              "feature": "request hi",
+              "importance": 0.0283
+            },
+            {
+              "feature": "hi",
+              "importance": 0.0232
+            },
+            {
+              "feature": "favor confidential",
+              "importance": 0.0208
+            },
+            {
+              "feature": "meeting",
+              "importance": 0.0142
+            },
+            {
+              "feature": "board",
+              "importance": 0.0123
+            },
+            {
+              "feature": "question_count",
+              "importance": 0.0102
+            },
+            {
+              "feature": "cards",
+              "importance": 0.0087
+            },
+            {
+              "feature": "need process",
+              "importance": 0.0081
+            },
+            {
+              "feature": "meeting need",
+              "importance": 0.0053
+            },
+            {
+              "feature": "favor",
+              "importance": 0.0053
+            },
+            {
+              "feature": "or",
+              "importance": 0.0042
+            }
+          ]
+        },
+        {
+          "algorithm_name": "MLP Neural Network",
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "roc_auc": 1.0,
+          "cv_f1_mean": 1.0,
+          "cv_f1_std": 0.0,
+          "confusion_matrix": [
+            [
+              150,
+              0
+            ],
+            [
+              0,
+              150
+            ]
+          ],
+          "train_samples": 1200,
+          "test_samples": 300,
+          "top_features": []
+        }
+      ]
+    },
+    "sms": {
+      "task_type": "sms",
+      "dataset_rows": 1500,
+      "feature_count": "TF-IDF(<=1800) + 18 behavioral signals",
+      "selected_model": "Random Forest",
+      "artifact_path": "sms_best_model.joblib",
+      "models": [
+        {
+          "algorithm_name": "Random Forest",
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "roc_auc": 1.0,
+          "cv_f1_mean": 1.0,
+          "cv_f1_std": 0.0,
+          "confusion_matrix": [
+            [
+              150,
+              0
+            ],
+            [
+              0,
+              150
+            ]
+          ],
+          "train_samples": 1200,
+          "test_samples": 300,
+          "top_features": [
+            {
+              "feature": "suspicious_url_count",
+              "importance": 0.1468
+            },
+            {
+              "feature": "url_count",
+              "importance": 0.0893
+            },
+            {
+              "feature": "__url__",
+              "importance": 0.057
+            },
+            {
+              "feature": "shortened_url_count",
+              "importance": 0.0509
+            },
+            {
+              "feature": "otp_bank_hits",
+              "importance": 0.043
+            },
+            {
+              "feature": "word_count",
+              "importance": 0.0318
+            },
+            {
+              "feature": "currency_mention_count",
+              "importance": 0.0316
+            },
+            {
+              "feature": "hurry",
+              "importance": 0.0245
+            },
+            {
+              "feature": "ref",
+              "importance": 0.0229
+            },
+            {
+              "feature": "__money__",
+              "importance": 0.0215
+            },
+            {
+              "feature": "__url__ hurry",
+              "importance": 0.0169
+            },
+            {
+              "feature": "__url__ ref",
+              "importance": 0.016
+            }
+          ]
+        },
+        {
+          "algorithm_name": "Decision Tree",
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "roc_auc": 1.0,
+          "cv_f1_mean": 1.0,
+          "cv_f1_std": 0.0,
+          "confusion_matrix": [
+            [
+              150,
+              0
+            ],
+            [
+              0,
+              150
+            ]
+          ],
+          "train_samples": 1200,
+          "test_samples": 300,
+          "top_features": [
+            {
+              "feature": "suspicious_url_count",
+              "importance": 0.9355
+            },
+            {
+              "feature": "digit otp",
+              "importance": 0.0645
+            },
+            {
+              "feature": "000",
+              "importance": 0.0
+            },
+            {
+              "feature": "000 approved",
+              "importance": 0.0
+            },
+            {
+              "feature": "000 cashback",
+              "importance": 0.0
+            },
+            {
+              "feature": "000 chase",
+              "importance": 0.0
+            },
+            {
+              "feature": "000 citibank",
+              "importance": 0.0
+            },
+            {
+              "feature": "000 claim",
+              "importance": 0.0
+            },
+            {
+              "feature": "000 confirm",
+              "importance": 0.0
+            },
+            {
+              "feature": "000 daily",
+              "importance": 0.0
+            },
+            {
+              "feature": "000 debited",
+              "importance": 0.0
+            },
+            {
+              "feature": "000 mistake",
+              "importance": 0.0
+            }
+          ]
+        },
+        {
+          "algorithm_name": "Gradient Boosting",
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "roc_auc": 1.0,
+          "cv_f1_mean": 1.0,
+          "cv_f1_std": 0.0,
+          "confusion_matrix": [
+            [
+              150,
+              0
+            ],
+            [
+              0,
+              150
+            ]
+          ],
+          "train_samples": 1200,
+          "test_samples": 300,
+          "top_features": [
+            {
+              "feature": "suspicious_url_count",
+              "importance": 0.9355
+            },
+            {
+              "feature": "digit otp",
+              "importance": 0.0205
+            },
+            {
+              "feature": "otp refund",
+              "importance": 0.0111
+            },
+            {
+              "feature": "mistake via",
+              "importance": 0.0082
+            },
+            {
+              "feature": "reply digit",
+              "importance": 0.0068
+            },
+            {
+              "feature": "via upi",
+              "importance": 0.0051
+            },
+            {
+              "feature": "mistake",
+              "importance": 0.0041
+            },
+            {
+              "feature": "reply",
+              "importance": 0.0031
+            },
+            {
+              "feature": "asks_to_share_code",
+              "importance": 0.0016
+            },
+            {
+              "feature": "digit",
+              "importance": 0.0013
+            },
+            {
+              "feature": "sent",
+              "importance": 0.001
+            },
+            {
+              "feature": "otp_bank_hits",
+              "importance": 0.0009
+            }
+          ]
+        },
+        {
+          "algorithm_name": "MLP Neural Network",
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "roc_auc": 1.0,
+          "cv_f1_mean": 0.9966,
+          "cv_f1_std": 0.0049,
+          "confusion_matrix": [
+            [
+              150,
+              0
+            ],
+            [
+              0,
+              150
+            ]
+          ],
+          "train_samples": 1200,
+          "test_samples": 300,
+          "top_features": []
+        }
+      ]
+    }
+  }
+}

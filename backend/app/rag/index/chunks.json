@@ -1,0 +1,266 @@
+[
+  {
+    "chunk_id": "email_spoofing.md::0",
+    "source": "email_spoofing.md",
+    "title": "Email Spoofing & Authentication Defenses",
+    "section": "How Email Spoofing Works",
+    "category": "Email Spoofing",
+    "text": "The SMTP protocol was originally designed without strict sender verification, allowing attackers to forge the `From:` display name and header address. Attackers exploit three main techniques:\n- **Display Name Spoofing**: Using a trusted name like \"IT Support Desk\" or \"CEO John Smith\" backed by an unrelated free webmail or external domain.\n- **Lookalike / Cousin Domains**: Registering visually similar domains such as `paypa1-secure.com`, `rnicrosoft-auth.net`, or `company-hr-portal.org` using character substitutions (homoglyphs).\n- **Reply-To Hi"
+  },
+  {
+    "chunk_id": "email_spoofing.md::1",
+    "source": "email_spoofing.md",
+    "title": "Email Spoofing & Authentication Defenses",
+    "section": "How Email Spoofing Works",
+    "category": "Email Spoofing",
+    "text": "mpany-hr-portal.org` using character substitutions (homoglyphs).\n- **Reply-To Hijacking**: Setting a seemingly legitimate `From` address while routing replies to an attacker-controlled mailbox."
+  },
+  {
+    "chunk_id": "email_spoofing.md::2",
+    "source": "email_spoofing.md",
+    "title": "Email Spoofing & Authentication Defenses",
+    "section": "Email Authentication Standards",
+    "category": "Email Spoofing",
+    "text": "- **SPF (Sender Policy Framework)**: DNS record listing IP addresses authorized to send email on behalf of a domain.\n- **DKIM (DomainKeys Identified Mail)**: Cryptographic signature proving the message header and body were not altered in transit.\n- **DMARC (Domain-based Message Authentication, Reporting, and Conformance)**: Policy instructing receiving mail servers how to handle SPF/DKIM failures (`none`, `quarantine`, `reject`)."
+  },
+  {
+    "chunk_id": "email_spoofing.md::3",
+    "source": "email_spoofing.md",
+    "title": "Email Spoofing & Authentication Defenses",
+    "section": "Detecting Spoofed Emails as a User",
+    "category": "Email Spoofing",
+    "text": "1. Expand the full sender email address rather than trusting the display name alone.\n2. Check whether `Reply-To` matches the sender domain.\n3. Scrutinize unsolicited password reset, MFA re-enrollment, tax/invoice, and account verification emails.\n4. Hover over links without clicking to inspect the true registered domain (the part immediately before the first `/` and TLD).\n5. Look for abnormal phrasing, artificial urgency, or requests to bypass standard approval workflows."
+  },
+  {
+    "chunk_id": "email_spoofing.md::4",
+    "source": "email_spoofing.md",
+    "title": "Email Spoofing & Authentication Defenses",
+    "section": "Recommended Email Precautions",
+    "category": "Email Spoofing",
+    "text": "Enable phishing-resistant MFA on corporate and personal mailboxes, keep mail filtering strict, use password managers (which refuse to autofill on mismatched lookalike domains), and never approve unexpected MFA push notifications (\"MFA fatigue\" attacks)."
+  },
+  {
+    "chunk_id": "phishing_attacks.md::0",
+    "source": "phishing_attacks.md",
+    "title": "Phishing Attacks Overview",
+    "section": "What Is Phishing",
+    "category": "Phishing Attacks",
+    "text": "Phishing is a cyberattack in which adversaries masquerade as trustworthy organizations, services, or colleagues to steal sensitive information such as login credentials, credit card details, one-time passwords (OTPs), or banking access. Attacks arrive through email, SMS (smishing), voice calls (vishing), messaging apps, QR codes (quishing), and malicious links."
+  },
+  {
+    "chunk_id": "phishing_attacks.md::1",
+    "source": "phishing_attacks.md",
+    "title": "Phishing Attacks Overview",
+    "section": "Common Attack Types",
+    "category": "Phishing Attacks",
+    "text": "- **Bulk / Spray-and-Pray Phishing**: Generic messages sent to millions of recipients impersonating major banks, cloud providers, or shipping companies.\n- **Spear Phishing**: Targeted attacks customized with a victim's name, job title, company, or recent transaction history.\n- **Whaling & Business Email Compromise (BEC)**: High-value impersonation of executives or vendors requesting urgent wire transfers, gift cards, or payroll updates.\n- **Clone Phishing**: Copying a legitimate past email (e.g., an invoice or security notice) and replacing its"
+  },
+  {
+    "chunk_id": "phishing_attacks.md::2",
+    "source": "phishing_attacks.md",
+    "title": "Phishing Attacks Overview",
+    "section": "Common Attack Types",
+    "category": "Phishing Attacks",
+    "text": "a legitimate past email (e.g., an invoice or security notice) and replacing its link or attachment with a malicious one.\n- **Credential Harvesting**: Hosting lookalike login pages designed to capture usernames, passwords, and MFA session tokens via adversary-in-the-middle (AiTM) proxies."
+  },
+  {
+    "chunk_id": "phishing_attacks.md::3",
+    "source": "phishing_attacks.md",
+    "title": "Phishing Attacks Overview",
+    "section": "High-Confidence Warning Signs",
+    "category": "Phishing Attacks",
+    "text": "1. Unexpected urgency, fear, or deadlines (\"account suspended in 24 hours\", \"final legal notice\").\n2. Generic greetings or subtle mismatch between the sender's display name and actual domain.\n3. Requests for passwords, OTPs, PINs, seed phrases, or unverified payment updates.\n4. Links whose visible anchor text differs from the underlying destination domain.\n5. Unexpected attachments (`.zip`, `.html`, `.iso`, macro-enabled `.docm`/`.xlsm`)."
+  },
+  {
+    "chunk_id": "phishing_attacks.md::4",
+    "source": "phishing_attacks.md",
+    "title": "Phishing Attacks Overview",
+    "section": "Incident Response Steps",
+    "category": "Phishing Attacks",
+    "text": "If you suspect a phishing attempt: do not click links, reply, or download attachments. Verify the request using an independent, known-good channel (official app, bookmarked URL, or phone number printed on the back of a bank card). Report the message to your IT security team or email provider, and if credentials were entered, immediately rotate the password, revoke active sessions, and enable phishing-resistant MFA (FIDO2/passkeys)."
+  },
+  {
+    "chunk_id": "safe_browsing.md::0",
+    "source": "safe_browsing.md",
+    "title": "Safe Browsing & Personal Cybersecurity Practices",
+    "section": "Everyday Safe Browsing Hygiene",
+    "category": "Safe Browsing",
+    "text": "- **Use Bookmarks for High-Value Accounts**: Access banking, email, payroll, and cloud admin consoles via saved bookmarks or official mobile apps rather than links in messages.\n- **Deploy a Password Manager**: Password managers store exact domain bindings and will not autofill credentials on lookalike phishing sites, making typosquatting immediately obvious.\n- **Enable Multi-Factor Authentication (MFA)**: Prefer phishing-resistant methods (FIDO2 security keys, passkeys) or authenticator apps over SMS OTPs wherever possible.\n- **Keep Software Up"
+  },
+  {
+    "chunk_id": "safe_browsing.md::1",
+    "source": "safe_browsing.md",
+    "title": "Safe Browsing & Personal Cybersecurity Practices",
+    "section": "Everyday Safe Browsing Hygiene",
+    "category": "Safe Browsing",
+    "text": "eys) or authenticator apps over SMS OTPs wherever possible.\n- **Keep Software Updated**: Timely browser, OS, and mobile security patches block known exploitation paths if a malicious link is accidentally opened."
+  },
+  {
+    "chunk_id": "safe_browsing.md::2",
+    "source": "safe_browsing.md",
+    "title": "Safe Browsing & Personal Cybersecurity Practices",
+    "section": "Reading Domain Names Right-to-Left",
+    "category": "Safe Browsing",
+    "text": "When inspecting any URL `https://account.bank.example-login.com/verify`:\n1. Locate the scheme (`https://`) and move forward to the **first single `/`**.\n2. Read the host immediately to the left of that slash: `example-login.com`.\n3. Everything further left (`account.bank.`) is just a **subdomain** controlled by `example-login.com`\u2014it does not mean the real bank owns the page."
+  },
+  {
+    "chunk_id": "safe_browsing.md::3",
+    "source": "safe_browsing.md",
+    "title": "Safe Browsing & Personal Cybersecurity Practices",
+    "section": "Recovery Checklist After Clicking or Entering Credentials",
+    "category": "Safe Browsing",
+    "text": "1. Disconnect or close the suspicious tab immediately; do not download or run any prompted files.\n2. Change the compromised password (and any other site reusing that password) from a clean, separate device.\n3. Revoke active sessions/tokens and inspect account forwarding rules, recovery emails, and registered MFA devices.\n4. Notify your bank immediately if card details, UPI/wallet PINs, or account credentials were exposed.\n5. Monitor account activity and credit/transaction alerts closely over the following weeks.\n6. Run a reputable endpoint malw"
+  },
+  {
+    "chunk_id": "safe_browsing.md::4",
+    "source": "safe_browsing.md",
+    "title": "Safe Browsing & Personal Cybersecurity Practices",
+    "section": "Recovery Checklist After Clicking or Entering Credentials",
+    "category": "Safe Browsing",
+    "text": "action alerts closely over the following weeks.\n6. Run a reputable endpoint malware scan if any file or mobile app was downloaded."
+  },
+  {
+    "chunk_id": "safe_browsing.md::5",
+    "source": "safe_browsing.md",
+    "title": "Safe Browsing & Personal Cybersecurity Practices",
+    "section": "Privacy & Data Minimization",
+    "category": "Safe Browsing",
+    "text": "When submitting suspicious emails or SMS messages to analysis tools, avoid keeping sensitive personal identifiers, real OTPs, full account numbers, or confidential corporate content stored unnecessarily. Mask or redact personal secrets before archiving scan records."
+  },
+  {
+    "chunk_id": "sms_scams.md::0",
+    "source": "sms_scams.md",
+    "title": "SMS Phishing (Smishing) Scams",
+    "section": "Why Smishing Is Effective",
+    "category": "Sms Scams",
+    "text": "SMS phishing (smishing) exploits the high open rates and perceived intimacy of text messages. Unlike email, SMS clients often lack advanced spam headers, display limited URL previews, and cannot show SPF/DKIM authentication status\u2014making users more likely to tap shortened or unfamiliar links on mobile screens."
+  },
+  {
+    "chunk_id": "sms_scams.md::1",
+    "source": "sms_scams.md",
+    "title": "SMS Phishing (Smishing) Scams",
+    "section": "Most Common Smishing Scenarios",
+    "category": "Sms Scams",
+    "text": "- **Fake Banking & KYC Alerts**: Claims that a bank account, debit card, or UPI/wallet has been blocked, prompting immediate \"KYC verification\" or login via a link.\n- **OTP & 2FA Theft**: Attackers trigger a real login or transaction and send a social-engineered SMS asking you to share or \"confirm\" the one-time passcode to cancel the charge.\n- **Prize, Lottery & Cashback Scams**: Unsolicited notices claiming you won a giveaway, cashback reward, or tax refund requiring a small \"processing fee\" or bank details.\n- **Fake Delivery & Customs Notices"
+  },
+  {
+    "chunk_id": "sms_scams.md::2",
+    "source": "sms_scams.md",
+    "title": "SMS Phishing (Smishing) Scams",
+    "section": "Most Common Smishing Scenarios",
+    "category": "Sms Scams",
+    "text": "ng a small \"processing fee\" or bank details.\n- **Fake Delivery & Customs Notices**: Messages claiming a parcel could not be delivered due to an incomplete address or unpaid customs fee, linking to phishing payment portals.\n- **Urgent Payment & Utility Disconnection**: Threats of immediate electricity, telecom, or toll account disconnection unless paid through an external link.\n- **Remote Job / Task Scams**: Unsolicited offers promising unrealistic daily pay for simple tasks, eventually demanding deposits or personal documents."
+  },
+  {
+    "chunk_id": "sms_scams.md::3",
+    "source": "sms_scams.md",
+    "title": "SMS Phishing (Smishing) Scams",
+    "section": "Most Common Smishing Scenarios",
+    "category": "Sms Scams",
+    "text": "le tasks, eventually demanding deposits or personal documents."
+  },
+  {
+    "chunk_id": "sms_scams.md::4",
+    "source": "sms_scams.md",
+    "title": "SMS Phishing (Smishing) Scams",
+    "section": "Red Flags in SMS Messages",
+    "category": "Sms Scams",
+    "text": "1. Shortened links (`bit.ly`, `tinyurl.com`, `t.co`, etc.) or unfamiliar IP/hyphenated domains claiming to represent a bank or courier.\n2. Any message asking you to forward, read aloud, or enter an OTP on an external site.\n3. Urgent countdown threats (\"within 2 hours\", \"account permanently blocked tonight\").\n4. Unsolicited messages from personal 10-digit mobile numbers claiming to be official government, telecom, or banking departments.\n5. Requests to install APK files or remote-access apps (e.g., for \"verification\" or \"refunds\")."
+  },
+  {
+    "chunk_id": "sms_scams.md::5",
+    "source": "sms_scams.md",
+    "title": "SMS Phishing (Smishing) Scams",
+    "section": "What To Do If You Receive a Smishing Text",
+    "category": "Sms Scams",
+    "text": "Never tap embedded links or call phone numbers listed inside the SMS. Open the bank or courier's official mobile app directly, or type the official domain manually. Block and report spam senders to your mobile carrier (e.g., forwarding to 7726 where supported). Never share an OTP\u2014legitimate institutions will never ask for it."
+  },
+  {
+    "chunk_id": "social_engineering.md::0",
+    "source": "social_engineering.md",
+    "title": "Social Engineering & Psychological Triggers",
+    "section": "Core Psychological Manipulation Tactics",
+    "category": "Social Engineering",
+    "text": "Phishing attacks succeed not merely through technical flaws, but by manipulating human decision-making under pressure. Attackers deliberately trigger cognitive shortcuts:\n- **Urgency & Scarcity**: Time pressure (\"expires in 30 minutes\", \"last chance\", \"only 2 spots left\") reduces critical thinking and encourages impulsive clicks.\n- **Fear & Threat**: Warnings about legal action, tax audits, account termination, unauthorized logins, or compromised devices provoke panic responses.\n- **Authority**: Impersonating CEOs, IT administrators, government"
+  },
+  {
+    "chunk_id": "social_engineering.md::1",
+    "source": "social_engineering.md",
+    "title": "Social Engineering & Psychological Triggers",
+    "section": "Core Psychological Manipulation Tactics",
+    "category": "Social Engineering",
+    "text": "ic responses.\n- **Authority**: Impersonating CEOs, IT administrators, government agencies, law enforcement, or banking compliance teams exploits natural deference to authority.\n- **Curiosity & Greed**: Unclaimed prizes, surprise bonuses, leaked documents, \"shared confidential payroll PDF\", or unbelievable investment returns lure victims into opening links or files.\n- **Trust & Reciprocity**: Referencing a familiar colleague, recent vendor, or fake customer support interaction (\"confirm we resolved your refund\")."
+  },
+  {
+    "chunk_id": "social_engineering.md::2",
+    "source": "social_engineering.md",
+    "title": "Social Engineering & Psychological Triggers",
+    "section": "Core Psychological Manipulation Tactics",
+    "category": "Social Engineering",
+    "text": "nteraction (\"confirm we resolved your refund\")."
+  },
+  {
+    "chunk_id": "social_engineering.md::3",
+    "source": "social_engineering.md",
+    "title": "Social Engineering & Psychological Triggers",
+    "section": "Defeating Social Engineering in Practice",
+    "category": "Social Engineering",
+    "text": "1. **Pause Before Acting**: Any unexpected request involving credentials, money, gift cards, or sensitive data should trigger a deliberate cooldown pause.\n2. **Out-of-Band Verification**: Confirm requests using a separate, previously verified communication channel\u2014do not use the contact details provided inside the suspicious message.\n3. **Least Privilege & Dual Approval**: Organizations should require secondary verbal or system approval for wire transfers, banking detail changes, and elevated access grants.\n4. **Normalize Reporting**: Blame-fre"
+  },
+  {
+    "chunk_id": "social_engineering.md::4",
+    "source": "social_engineering.md",
+    "title": "Social Engineering & Psychological Triggers",
+    "section": "Defeating Social Engineering in Practice",
+    "category": "Social Engineering",
+    "text": "etail changes, and elevated access grants.\n4. **Normalize Reporting**: Blame-free security cultures catch phishing campaigns faster because employees report suspicious messages immediately rather than hiding mistakes."
+  },
+  {
+    "chunk_id": "url_security.md::0",
+    "source": "url_security.md",
+    "title": "URL Security & Lexical Threat Indicators",
+    "section": "Why HTTPS Does Not Equal Safe",
+    "category": "Url Security",
+    "text": "A common security misconception is that a padlock icon or `https://` prefix guarantees a website is legitimate. **HTTPS only encrypts traffic between the browser and the server\u2014it does not verify the trustworthiness or ownership of the site.** Free, automated TLS certificates (e.g., Let's Encrypt) are routinely issued to phishing domains, meaning a majority of modern phishing sites run over HTTPS."
+  },
+  {
+    "chunk_id": "url_security.md::1",
+    "source": "url_security.md",
+    "title": "URL Security & Lexical Threat Indicators",
+    "section": "Key Static URL Phishing Indicators",
+    "category": "Url Security",
+    "text": "- **IP Address Instead of Domain**: Using raw IPv4/IPv6 addresses (e.g., `http://192.0.2.15/login`) bypasses domain reputation and brand ownership signals.\n- **Excessive Subdomains**: Embedding a trusted brand inside a subdomain path such as `https://paypal.com.security-check.xyz/login`. The real controlling domain is `security-check.xyz`, not `paypal.com`.\n- **The `@` Symbol Trick**: In RFC 3986 URLs, text before `@` can be interpreted as userinfo and ignored by the browser, disguising the true destination host after `@`.\n- **Double-Slash Redi"
+  },
+  {
+    "chunk_id": "url_security.md::2",
+    "source": "url_security.md",
+    "title": "URL Security & Lexical Threat Indicators",
+    "section": "Key Static URL Phishing Indicators",
+    "category": "Url Security",
+    "text": "e browser, disguising the true destination host after `@`.\n- **Double-Slash Redirects (`//`)**: Extra `//` segments in the URL path often signal open redirects forwarding victims to malicious landing pages.\n- **URL Shorteners**: Services like `bit.ly`, `tinyurl.com`, `rb.gy`, or `is.gd` hide the real destination domain until resolved.\n- **Suspicious TLDs & High Entropy**: Free or abused top-level domains (`.tk`, `.ml`, `.ga`, `.cf`, `.xyz`, `.top`, `.buzz`, `.click`) combined with random-looking high-entropy strings are frequent in disposable p"
+  },
+  {
+    "chunk_id": "url_security.md::3",
+    "source": "url_security.md",
+    "title": "URL Security & Lexical Threat Indicators",
+    "section": "Key Static URL Phishing Indicators",
+    "category": "Url Security",
+    "text": ") combined with random-looking high-entropy strings are frequent in disposable phishing campaigns.\n- **Typosquatting & Homographs (Punycode)**: Substituting `l`/`1`, `o`/`0`, `m`/`rn`, or internationalized Unicode domains encoded as `xn--` punycode.\n- **Non-Standard Ports**: Legitimate consumer logins almost never use ports like `:8080`, `:8443`, or `:4444`.\n- **Urgency & Auth Keywords in Paths**: Repeated use of `login`, `verify`, `update`, `secure`, `signin`, `wallet`, `kyc`, or `suspended` paired with an unverified domain."
+  },
+  {
+    "chunk_id": "url_security.md::4",
+    "source": "url_security.md",
+    "title": "URL Security & Lexical Threat Indicators",
+    "section": "Key Static URL Phishing Indicators",
+    "category": "Url Security",
+    "text": "let`, `kyc`, or `suspended` paired with an unverified domain."
+  },
+  {
+    "chunk_id": "url_security.md::5",
+    "source": "url_security.md",
+    "title": "URL Security & Lexical Threat Indicators",
+    "section": "Safe Static Analysis Principle",
+    "category": "Url Security",
+    "text": "Security analysts should never visit, curl, or execute an untrusted URL directly from a user workstation or unisolated backend server, as doing so can trigger drive-by exploits, confirm active email addresses to attackers (tracking pixels/unique tokens), or leak internal network metadata. Always perform static lexical feature extraction first and inspect unknown domains only inside properly isolated sandboxes."
+  }
+]
