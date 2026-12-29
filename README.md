@@ -4,6 +4,20 @@ PhishGuard AI is an end-to-end, full-stack cybersecurity platform that detects p
 
 ---
 
+## Project Summary
+
+**PhishGuard AI** is a portfolio-grade AI cybersecurity SaaS platform designed to demonstrate practical engineering across **Machine Learning**, **NLP**, **RAG**, **Generative AI**, **bounded Agentic AI**, **REST API development**, and **full-stack web engineering**.
+
+- **Multi-Vector Static Detection:** Analyzes **Emails**, **SMS messages**, **URLs**, and **Bulk CSV URL lists** (up to 500 rows with validation, deduplication, and CSV export) without ever visiting, crawling, or executing untrusted links.
+- **ML & Neural Benchmarking:** Compares **Random Forest**, **Decision Tree**, **Gradient Boosting**, and **MLP Neural Network** models using leak-free `Pipeline`s, stratified 80/20 splits, and 5-fold stratified cross-validation—automatically selecting the best classifier per task (`Gradient Boosting` for URLs, `Random Forest` for Email & SMS).
+- **HTTPS-Aware & Negation-Aware Features:** Combines `26` static lexical URL features (entropy, subdomains, suspicious TLDs, punycode, `@` trick, `RapidFuzz` brand typosquatting) with `18` behavioral text signals (including negation-aware OTP checks so warnings like *"Do NOT share this OTP"* are not misclassified).
+- **Explainable RAG + LLM Analyst:** Retrieves grounded guidance from a curated 6-document (`33`-chunk) cybersecurity knowledge base using L2-normalized vector similarity search (NumPy cosine / optional FAISS), clearly separating **ML predictions** from **retrieved guidance**, with configurable OpenAI/Gemini/OpenAI-compatible LLM support and a deterministic rule-based fallback.
+- **Controlled 6-Agent Pipeline:** Executes a deterministic sequence of six specialized JSON-passing agents (`Input Analysis` → `Threat Detection` → `Feature Analysis` → `Knowledge Retrieval` → `Security Explanation` → `Report Generation`) with per-agent latency tracing and strict safety boundaries.
+- **Production-Style Security & Full-Stack UI:** Built with **Flask + SQLAlchemy (MySQL-ready, SQLite fallback) + JWT + Werkzeug hashing + rate limiting + privacy masking** and a 10-page **React + Vite + Tailwind + Recharts** dashboard driven entirely by live database records.
+- **Verified Quality:** Backed by `11` passing `pytest` tests, live end-to-end API/proxy verification, and a clean Vite production build.
+
+---
+
 ## Problem Statement & Objectives
 Phishing remains one of the most prevalent initial-access vectors for credential theft, financial fraud, and account takeover. Users frequently rely on weak heuristics (such as trusting `https://` padlocks alone). PhishGuard AI provides:
 1. Multi-vector static detection (**Email, SMS, URL, Bulk CSV**) without ever visiting or executing suspicious links.
